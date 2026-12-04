@@ -7,8 +7,10 @@ denemeleri: `docs/decisions/dagitim.md`.
 ## 1 · Bir kez: sunucu (kullanıcı)
 
 1. Ubuntu 24.04, en az 2 GB RAM; kendi **ssh anahtarınla** (şifre değil).
-2. DNS: `API_ALANI` ve `HUNI_ALANI` için iki **A kaydı** → sunucu IP'si.
-   Caddy sertifikayı ancak kayıt yayıldıktan sonra alabilir.
+2. DNS: `API_ALANI`, `HUNI_ALANI` ve `SIP_ALANI` için **A kaydı** → sunucu IP'si.
+   Caddy sertifikayı ancak kayıt yayıldıktan sonra alabilir. `SIP_ALANI`
+   Web2Sip tarayıcı telefonunun girişi: `/ws` ve `/static/*` host'taki
+   Asterisk'e (:8088) gider; Asterisk bu depoda değil, host'a kurulu.
 3. Stripe panelinde (**test modu**) Webhooks → uç nokta ekle:
    `https://<API_ALANI>/webhooks/stripe`, olaylar
    `checkout.session.completed`, `customer.subscription.created`,

@@ -25,3 +25,17 @@
 	root * /srv
 	file_server
 }
+
+# Web2Sip — tarayıcı telefonu. TLS burada biter; /ws (SIP over WebSocket) ve
+# /static/* (demo sayfası) host'taki Asterisk'e (:8088) gider. Asterisk'in
+# geri kalan HTTP uçları dışarı açılmaz.
+{$SIP_ALANI} {
+	import guvenlik
+	@asterisk path /ws /static/*
+	handle @asterisk {
+		reverse_proxy host.docker.internal:8088
+	}
+	handle {
+		redir * /static/index.html
+	}
+}
