@@ -96,7 +96,7 @@ services:
   # Gerçek istekle doğrulama: Stripe test olaylarını yerel çekirdeğe iletir.
   # `docker compose run --rm stripe-cli listen --forward-to core:80/webhooks/stripe`
   stripe-cli:
-    image: stripe/stripe-cli:v1.53.1@sha256:11c46caeead82e329f14823dd622d494b4cc8c1b9766f724d122d2af42c97540
+    image: stripe/stripe-cli:v1.55.15@sha256:2f6ee3ee0c32ca496a92f3afef355d33db6424440c3929ad231baf715ec53cd6
     profiles: ["araclar"]
     env_file: core/.env.local
 
